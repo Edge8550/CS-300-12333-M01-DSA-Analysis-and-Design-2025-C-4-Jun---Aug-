@@ -1,0 +1,195 @@
+BinarySearchTree BinarySearchTree() {
+    
+    root = null
+}
+
+BinarySearchTree BinarySearchTree() {
+    
+    destroyTree(root)
+}
+
+void BinarySearchTree destroyTree(node) {
+    if (node != null) {
+        destroyTree(node left);
+        destroyTree(node right);
+        delete node;
+    }
+}
+
+void BinarySearchTree InOrder() {
+     
+    inOrder(root)
+}
+
+void BinarySearchTree PostOrder() {
+    
+    postOrder(root)
+}
+
+void BinarySearchTree PreOrder() {
+    
+    preOrder(root)
+}
+
+void BinarySearchTree Insert(bid) {
+    
+    if (root == null) {
+      
+      root = new Node(bid)
+    }
+    
+    else { 
+      addNode(root, bid)
+    }
+}
+
+void BinarySearchTree Remove(bidId) {
+    
+    removeNode(root, bidId)
+}
+
+Bid BinarySearchTree Search(bidId) {
+    
+    Node curNode = root
+
+    while (curNode != null)
+    {
+        
+        if (curNode bid.bidId compareed to bidId == 0)
+        {
+            return curNode bid
+        }
+        
+        if (bidId compareed to curNode bid.bidId < 0)
+        {
+            curNode = curNode left
+        }
+        
+        else {
+            curNode = curNode right;
+        }
+    }
+        
+    Bid bid;
+    return bid;
+}
+
+void BinarySearchTree addNode(node, bid) {
+    
+    if (node bid.bidId compareed to bid.bidId > 0) {
+        
+        if (node left == null) {
+            
+            node left = new Node(bid)
+        }
+        
+        else {
+            addNode(node left, bid)
+        }
+    }
+    
+    else {
+        
+        if (node right == null) {
+            
+            node right = new Node(bid)
+        }
+        
+        else {
+            addNode(node right, bid)
+        }
+    }
+}
+
+void BinarySearchTree inOrder(node) {
+      
+      if (node != null)
+      {
+        
+        inOrder(node left);
+        
+        print node bid.bidId ": " node bid.title " | " node bid.amount " | "
+            node bid.fund endl
+        
+        inOrder(node right)
+      }
+}
+
+void BinarySearchTree postOrder(node) {
+      
+      if (node != null)
+      {
+        
+        postOrder(node left);
+
+        postOrder(node right);
+        
+        print node bid.bidId ": " node bid.title " | " node bid.amount " | "
+            node bid.fund endl
+      }
+}
+
+void BinarySearchTree preOrder(node) {
+      
+      if (node != null)
+      {
+        print node bid.bidId ": " node bid.title " | " node bid.amount " | "
+            node bid.fund endl
+        
+        preOrder(node left)
+        
+        preOrder(node right)
+      }    
+}
+
+Node BinarySearchTree removeNode(node, bidId) {
+    
+    if (node == null) {
+        return node
+    }
+    
+    if (bidId compareed to node bid.bidId < 0) {
+        
+        node left = removeNode(node left, bidId)
+    }
+    
+    else if (bidId compareed to node bid.bidId > 0) {
+        
+        node right = removeNode(node right, bidId)
+    }
+    
+    else {
+        
+        if (node left == null && node right == null) {
+            delete node
+            node = null
+        }
+        
+        else if (node left != null && node right == null)
+        {
+            Node temp = node
+            node = node left
+            delete temp
+        }
+        
+        else if (node right != null && node left == null)
+        {
+            Node temp = node
+            node = node right
+            delete temp
+        }
+        
+        else {
+            Node temp = node right
+            
+            while (temp left != null)
+            {
+                temp = temp left
+            }
+            
+            node bid = temp bid
+            node right = removeNode(node right, temp bid.bidId)
+        }
+    }
+    return node
+}
